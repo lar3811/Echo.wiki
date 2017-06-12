@@ -1,1 +1,1 @@
-Welcome to the Echo wiki!
+Echo is a generic framework for pathfinding algorithms written in C#.
