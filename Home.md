@@ -12,7 +12,7 @@ Before we dive in jolly configuration, i'd like to describe how `Tracer` is sear
 
 When `Tracer.Search` method is called, a number of `Wave` objects are created - one for each direction returned from `IWaveSpawningStrategy.Execute` method. After that, supplied `IWaveQueue` is populated with new objects and cycle begins. On every iteration a `Wave` object is dequeued and processed as follows: first, `IMap.Move` method is called to retrieve next location of the wave given its current location and direction. If returned value is `null` the wave is considered to be stopped and the cycle continues without the wave being added to the processing queue. In other cases, new location is added to `Wave.PathSegment` property and the wave is checked to be acceptable. If `IWaveFilter.Is` method of corresponding filter returns `true` the wave is considered to be consumed - its full path is reconstructed and `yield return`'ed from the `Tracer.Search` method in form of `IReadOnlyList<Vector3>`. If acceptance check failed, fade check is executed according to supplied `IWaveFilter`. If fade condition is satisied, cycle continues without adding the wave to the processing queue. Otherwise, new waves are created - one for each direction retrieved with `IWaveSpreadingStrategy.Execute` method. Then, the wave and its 'children' are added to the processing queue and cycle repeats.
 
-# Configuration
+# Generic algorithm configuration
 
 `Tracer` class implements the algorithm described above, but it can't produce any results on its own - it requires concrete implementations of mentioned interfaces to define how to move, filter, create and queue `Wave` objects. So let's take a quick look at these interfaces and their basic implementations i provide:
 
