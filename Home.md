@@ -30,6 +30,6 @@ When `Tracer.Search` method is called, a number of `Wave` objects are created - 
     
     There are also support filters defined in `Echo.Filters.Support` namespace that can be used to combine concrete ones or employ predicate expressions.
 
-5. `IWaveSpreadingStrategy` - provides directions that are used to create additional waves from given. Technically not required, but initially created waves won't get you far on their own, so it is still **absolutely has to be supplied**. 
+5. `IWaveSpreadingStrategy` - provides directions that are used to create additional waves from given. Technically not necessarily required, but initially created waves won't get you far on their own, so it is still **absolutely has to be supplied**. 
 
    Shipped implementations: `Echo.SpreadingStrategies.Spread2x2D` (produces 2 vectors orthogonal to direction vector of given wave), `Echo.SpreadingStrategies.Spread4x2D` (produces 2 vectors orthogonal to direction vector of given wave and 2 vectors equal to sums of respective vectors and the direction vector).
