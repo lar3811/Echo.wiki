@@ -23,7 +23,10 @@ When `Tracer.Search` method is called, a number of `Wave` objects are created - 
 2. `IWaveQueue` - processing queue serves 2 purposes: stores currently active waves and defines order in which they are processed. 
 
     Shipped implementations: `Echo.QueueAdapters.StackAdapter` (adapter for `System.Collections.Generic.Stack<T>` class, promotes depth-first search), `Echo.QueueAdapters.QueueAdapter` (adapter for `System.Collections.Generic.Queue<T>` class, promotes breadth-first search), `Echo.QueueAdapters.QueueOrderedByDistance` (dictionary wrapper used specifically in shortest path search). If not supplied, `Echo.QueueAdapters.QueueAdapter` is used by default.
-3. `IMap` - used to retrieve next position for a wave. Shipped implementation: `Echo.Maps.GridMap` (represents cellular field 2D or 3D). **Absolutely has to be supplied**.
+
+3. `IMap` - used to retrieve next position for a wave. **Absolutely has to be supplied**. 
+
+   Shipped implementation: `Echo.Maps.GridMap` (represents cellular field 2D or 3D).
 
 4. `IWaveFilter` - tracer consumes two filters: one is used to filter acceptable waves, another - to filter waves that should be removed from the processing queue. Obviously, first one **absolutely has to be supplied**. Second one can be left unset, but be wary of waves multiplying and going in circles. 
     
