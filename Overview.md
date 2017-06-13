@@ -1,5 +1,3 @@
-# Quick overview
-
 Echo is a generic framework for pathfinding algorithms written in C#. It relies on System.Numerics.Vectors library to do vector algebra. Current status: **in development**.
 
 Sometimes you don't need the optimal path from point A to point B, but rather a path with given length, number of turns or intersections, a path containing certain points and so on. For these needs Echo framework provides `Tracer` class, which has several extension points you can use to control the way its `Search` method works.
